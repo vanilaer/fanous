@@ -59,5 +59,4 @@ ENV XUI_IN_DOCKER="true"
 ENV XUI_MAIN_FOLDER="/app"
 ENV XUI_ENABLE_FAIL2BAN="false"
 
-VOLUME [ "/etc/x-ui" ]
 ENTRYPOINT [ "/app/entrypoint.sh" ]
