@@ -1,0 +1,109 @@
+# 🚀 Step-by-Step Railway Deployment Guide
+
+This guide is designed for **beginners and everyday users** to deploy the **3x-ui proxy management dashboard** with a camouflaged decoy frontend on **Railway** from start to finish in just a few minutes.
+
+[🇮🇷 نسخه فارسی (Persian Version)](DEPLOYMENT.fa.md) | [🏠 Back to Main README](README.md)
+
+---
+
+## 🎯 Quick Roadmap (What we will do in 5 minutes)
+
+1. **Step 1:** Fork the project repository on GitHub
+2. **Step 2:** Create a new project on Railway and connect to GitHub
+3. **Step 3:** Set secret paths (Environment Variables)
+4. **Step 4:** Attach a persistent Volume to keep users and settings safe
+5. **Step 5:** Generate a free public domain and verify the camouflage site
+6. **Next Step:** Log into the panel and create your VPN configs
+
+---
+
+### 🔹 Step 1: Fork the Repository
+
+1. Log in to your [GitHub.com](https://github.com) account.
+2. Click the **Fork** button (top right) to create a copy under your account.
+
+---
+
+### 🔹 Step 2: Create Project on Railway
+
+1. Go to [railway.app](https://railway.app) and sign in with GitHub.
+2. Click **+ New Project**.
+3. Select **Deploy from GitHub repo**.
+4. Choose the repository you forked in Step 1.
+5. Click **Deploy Now**.
+
+---
+
+### 🔹 Step 3: Configure Secret Variables (Variables Tab)
+
+To protect your panel and disguise your connection paths, set up 3 environment variables:
+
+1. In your Railway project, click on your service card.
+2. Go to the **Variables** tab at the top.
+3. Click **+ New Variable** and add these 3 variables:
+
+| Variable Name | Recommended Value | Plain English Purpose |
+| :--- | :--- | :--- |
+| `PANEL_SECRET_PATH` | `admin-hub` | Obfuscated web path to access your 3x-ui admin panel (e.g. `my-panel`) |
+| `WS_SECRET_PATH` | `api/v2/stream` | Secret WebSocket stream path for encrypted proxy traffic |
+| `TZ` | `Asia/Tehran` | Timezone for accurate logs and traffic reset dates |
+
+---
+
+### 🔹 Step 4: Attach a Persistent Volume ⚠️ Crucial Step
+
+> [!IMPORTANT]
+> Railway cloud containers reset whenever redeployed. If you skip this step, all created users and settings will be wiped on restart!
+
+1. In the same service view, go to the **Volumes** tab (or click `+ New` -> `Volume`).
+2. Set the **Mount Path** precisely to:
+   ```text
+   /etc/x-ui
+   ```
+3. Click **Add** or Save.
+
+---
+
+### 🔹 Step 5: Generate a Free Public Domain
+
+1. Go to the **Settings** tab in your service.
+2. Scroll down to **Networking** / **Public Networking**.
+3. Click **Generate Domain**.
+4. You will get a free SSL-enabled domain like:
+   ```text
+   personal-cloud-app-production-xxxx.up.railway.app
+   ```
+5. **Verification Test:** Open this domain in your browser:
+   - You should see a sleek **Cloud Platform landing page (Camouflage Decoy)**. This hides the real purpose of your server from automated crawlers and active network probing.
+
+---
+
+## 🏗 How It Works (Visual Architecture)
+
+```
+                       ┌──────────────────────────────────────────────┐
+                       │        User / Internet (Port 443 with TLS)   │
+                       └──────────────────────┬───────────────────────┘
+                                              │
+                                              ▼
+                              ┌───────────────────────────────┐
+                              │  Central Nginx Proxy ($PORT)  │
+                              └───────┬───────────────┬───────┘
+                                      │               │
+            ┌─────────────────────────┼───────────────┴─────────────────────────┐
+            │ Public: /               │ Admin Panel: /admin-hub/                │ Tunnel: /api/v2/stream
+            ▼                         ▼                                         ▼
+ ┌──────────────────────┐  ┌──────────────────────┐                ┌───────────────────────┐
+ │ Cloud Decoy Landing  │  │  3x-ui Admin Panel   │                │ Xray VLESS Core Engine│
+ │ (High-tech Disguise) │  │  (Internal Port 2053)│                │ (Internal Port 10001) │
+ └──────────────────────┘  └──────────────────────┘                └───────────────────────┘
+```
+
+---
+
+## ➡️ Next Step: Accessing the Panel & Generating Configs
+
+Congratulations! Your server is up and running.  
+To log into your 3x-ui dashboard, secure your credentials, build your Inbound, and connect your phone/PC apps, proceed to the detailed guide below:
+
+👉 **[⚡ Client Configuration & Inbound Setup Guide (CONFIG_GUIDE.md)](CONFIG_GUIDE.md)**
