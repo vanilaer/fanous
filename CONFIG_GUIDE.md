@@ -1,91 +1,91 @@
-# ⚡ Client Configuration & Inbound Setup Guide
+# ⚡ راهنمای ورود به پنل و ساخت کانفیگ کلاینت
 
-This beginner-friendly guide walks you step-by-step through logging into your **3x-ui** panel on Railway, creating your first **VLESS** inbound configuration, and connecting using VPN client applications (v2rayN, V2Box, Sing-box, Streisand, Nekobox, Shadowrocket).
+این راهنما قدم‌به‌قدم به شما آموزش می‌دهد که چطور وارد پنل **3x-ui** روی Railway شوید، اولین کانفیگ فیلترشکن **VLESS** را بسازید و لینک اتصال را در برنامه‌های گوشی یا کامپیوتر خود (v2rayN, V2Box, Sing-box, Streisand, Nekobox, Shadowrocket) فعال کنید.
 
-[🇮🇷 نسخه فارسی (Persian Version)](CONFIG_GUIDE.fa.md) | [🏠 Back to Main README](README.md)
-
----
-
-## 🎯 Quick Roadmap (3 Simple Steps)
-
-1. **Step 1:** Access the admin panel & change default password
-2. **Step 2:** Create an Inbound in 3x-ui with the correct settings
-3. **Step 3:** Format and import the final connection link into your client app
+[🇬🇧 English Version](CONFIG_GUIDE.en.md) | [🏠 بازگشت به صفحه اصلی README](README.md)
 
 ---
 
-### 🔹 Step 1: Access the Admin Panel & Secure Credentials
+## 🎯 نقشه راه (۳ مرحله ساده)
 
-1. Open your web browser and navigate to your panel URL:
+1. **مرحله ۱:** ورود به پنل ادمین و تغییر رمز عبور
+2. **مرحله ۲:** ساخت ورودی (Inbound) در پنل با مشخصات صحیح
+3. **مرحله ۳:** کپی و آماده‌سازی لینک نهایی برای وارد کردن در نرم‌افزار
+
+---
+
+### 🔹 مرحله ۱: ورود به پنل ادمین و تغییر رمز پیش‌فرض
+
+1. مرورگر خود را باز کنید و آدرس پنل خود را به شکل زیر وارد کنید:
    ```text
-   https://<YOUR_RAILWAY_DOMAIN>/<PANEL_SECRET_PATH>/
+   https://<دامنه_شما>/<آدرس_مخفی_پنل>/
    ```
-   > 💡 **Example**: If your domain is `personal-cloud-app-production-xxxx.up.railway.app` and your `PANEL_SECRET_PATH` variable was set to `admin-hub`, go to:  
+   > 💡 **مثال**: اگر دامنه شما `personal-cloud-app-production-xxxx.up.railway.app` باشد و در متغیرها مقدار `PANEL_SECRET_PATH` را `admin-hub` گذاشته بودید، آدرس زیر را در مرورگر باز کنید:  
    > `https://personal-cloud-app-production-xxxx.up.railway.app/admin-hub/`
 
-2. Default initial login credentials:
-   - **Username:** `admin`
-   - **Password:** `admin`
+2. اطلاعات ورود اولیه:
+   - **نام کاربری پیش‌فرض:** `admin`
+   - **رمز عبور پیش‌فرض:** `admin`
 
-3. **Secure Your Account (Required):**  
-   Immediately after logging in, navigate to **Panel Settings** in the sidebar, change both the username and password to secure credentials, and save.
+3. **امنیت حساب (ضروری):**  
+   بلافاصله پس از ورود، از منوی کناری به بخش **Panel Settings** بروید و نام کاربری و رمز عبور را به یک مقدار امن و شخصی تغییر دهید و ذخیره کنید.
 
 ---
 
-### 🔹 Step 2: Create Your First Inbound in the Panel
+### 🔹 مرحله ۲: ساخت اولین ورودی (Inbound) در پنل
 
-1. From the dashboard sidebar, click on **Inbounds**.
-2. Click the blue **+ Add Inbound** button.
-3. Fill in the fields exactly as shown in this table:
+1. از منوی سمت چپ داشبورد روی **Inbounds** کلیک کنید.
+2. روی دکمه آبی رنگ **+ Add Inbound** کلیک کنید.
+3. فیلدها را مطابق جدول زیر تنظیم نمایید:
 
-| Field | Exact Value | Plain English Explanation |
+| نام فیلد | مقدار دقیق | توضیح به زبان ساده |
 | :--- | :--- | :--- |
-| **Remark** | `Railway-VLESS` | Any descriptive name for this config |
-| **Protocol** | `vless` | The fast, secure VLESS protocol |
-| **Listening IP** | `0.0.0.0` | Leave default |
-| **Port** | `10001` | ⚠️ **Must be `10001`** (Nginx internally routes proxy traffic to this port) |
-| **Network / Transmission** | `ws` (or WebSocket) | Needed for HTTP/WebSocket reverse proxy tunneling |
-| **Path** | `/api/v2/stream` | ⚠️ **Must match your `WS_SECRET_PATH` with a leading `/`** |
-| **Security** | `none` | ⚠️ Keep `none` inside panel (Railway automatically terminates SSL/TLS) |
-| **Client UUID** | Click generate button | Unique identifier for your client |
+| **Remark** | `Railway-VLESS` | یک اسم دلخواه برای کانفیگ |
+| **Protocol** | `vless` | پروتکل امن و پرسرعت VLESS |
+| **Listening IP** | `0.0.0.0` | بدون تغییر بماند |
+| **Port** | `10001` | ⚠️ **حتماً عدد `10001` باشد** (سرور Nginx ترافیک را به این پورت هدایت می‌کند) |
+| **Network / Transmission** | `ws` (یا WebSocket) | برای عبور ترافیک از شبکه وب‌سوکت |
+| **Path** | `/api/v2/stream` | ⚠️ **دقیقاً همان مقداری که در `WS_SECRET_PATH` گذاشتید با یک `/` در ابتدا** |
+| **Security** | `none` | ⚠️ داخل پنل روی `none` باشد (چون Railway خودکار SSL دارد) |
+| **Client UUID** | دکمه تولید خودکار | شناسه یکتای کاربر شماست |
 
-4. Click **Save** or **Create**.
+4. در پایان روی دکمه **Save** یا **Create** کلیک کنید.
 
 ---
 
-### 🔹 Step 3: Format and Import Your Connection Link
+### 🔹 مرحله ۳: دریافت و آماده‌سازی لینک اتصال
 
-> 💡 **Why adapt the link?**  
-> 3x-ui exports links with internal port `10001` and `security=none`. Because connections through Railway are edge-proxied, you must connect over **Port 443 with TLS enabled**.
+> 💡 **چرا باید لینک را تنظیم کنیم؟**  
+> پنل 3x-ui لینک را با پورت داخلی `10001` خروجی می‌دهد. اما ارتباط شما با سرورهای ابری Railway روی پورت استاندارد و امن **443 با فعال بودن TLS** کار می‌کند.
 
-#### 🚀 Method 1: Fast Link Template (Recommended)
+#### 🚀 روش اول: ساخت سریع لینک نهایی (پیشنهادی)
 
-1. Under the **Inbounds** table, click on your inbound row / QR icon and copy your **Client UUID**.
-2. Fill your details into this ready-to-use template:
+1. روی خط اینباندی که ساختید، روی آیکون مشخصات یا QR Code کلیک کنید و مقدار **Client UUID** خود را کپی کنید.
+2. قالب آماده زیر را در نظر بگیرید:
    ```text
-   vless://<YOUR_UUID>@<YOUR_RAILWAY_DOMAIN>:443?type=ws&security=tls&sni=<YOUR_RAILWAY_DOMAIN>&host=<YOUR_RAILWAY_DOMAIN>&path=%2Fapi%2Fv2%2Fstream#Railway-VLESS
+   vless://<شناسه_UUID>@<دامنه_شما>:443?type=ws&security=tls&sni=<دامنه_شما>&host=<دامنه_شما>&path=%2Fapi%2Fv2%2Fstream#Railway-VLESS
    ```
-3. **Example with real values**:
+3. به عنوان مثال اگر دامنه شما `personal-cloud-app-production-2d7f.up.railway.app` و UUID شما `7787bf6b-21b2-474f-9a12-684debdaaedb` باشد، لینک کامل این‌گونه خواهد شد:
    ```text
    vless://7787bf6b-21b2-474f-9a12-684debdaaedb@personal-cloud-app-production-2d7f.up.railway.app:443?type=ws&security=tls&sni=personal-cloud-app-production-2d7f.up.railway.app&host=personal-cloud-app-production-2d7f.up.railway.app&path=%2Fapi%2Fv2%2Fstream#Railway-VLESS
    ```
-4. Copy the entire string and use **Import from Clipboard** in your client app (v2rayN, V2Box, Sing-box, Streisand, Nekobox, Shadowrocket) to connect!
+4. کل این متن را کپی کنید و در نرم‌افزار خود (v2rayN, V2Box, Sing-box, Streisand, Nekobox, Shadowrocket) گزینه **Import from Clipboard** یا **افزودن از کلیپ‌بورد** را بزنید و وصل شوید!
 
 ---
 
-#### 📱 Method 2: Manual Client App Settings
+#### 📱 روش دوم: وارد کردن دستی مشخصات در نرم‌افزار
 
-If entering each setting field manually in your VPN software:
+اگر می‌خواهید فیلدها را در نرم‌افزار گوشی یا ویندوز یکی‌یکی دستی پر کنید:
 
-| Client App Setting | Required Value |
+| نام گزینه در نرم‌افزار | مقداری که باید وارد کنید |
 | :--- | :--- |
-| **Protocol** | `VLESS` |
-| **Server / Address / Host** | Your Railway domain (e.g. `personal-cloud-app-production-2d7f.up.railway.app`) |
-| **Port** | `443` |
-| **User ID / UUID** | The Client UUID generated in your panel |
-| **Encryption** | `none` |
-| **Transport / Network** | `ws` (WebSocket) |
-| **WebSocket Path** | `/api/v2/stream` (or your chosen `WS_SECRET_PATH`) |
-| **Host Header** | Your Railway domain |
-| **TLS / Security** | **Enabled (TLS)** |
-| **SNI / Server Name** | Your Railway domain |
+| **نوع کانفیگ / Protocol** | `VLESS` |
+| **آدرس سرور / Address / Host** | دامنه Railway شما (مثلاً `personal-cloud-app-production-2d7f.up.railway.app`) |
+| **پورت / Port** | `443` |
+| **شناسه کاربر / User ID / UUID** | مقدار Client UUID ساخته شده در پنل |
+| **رمزنگاری / Encryption** | `none` |
+| **نوع شبکه / Transport / Network** | `ws` (WebSocket) |
+| **مسیر وب‌سوکت / WebSocket Path** | `/api/v2/stream` (یا همان متغیر `WS_SECRET_PATH`) |
+| **هاست / Host Header** | دامنه Railway شما |
+| **امنیت / TLS / Security** | **فعال (TLS)** |
+| **اس‌ان‌آی / SNI / Server Name** | دامنه Railway شما |

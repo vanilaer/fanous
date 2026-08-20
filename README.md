@@ -1,7 +1,7 @@
 <div align="center">
 
 # ⚡ Aether Cloud
-### 🎭 Effortless 3x-ui Panel on Railway with Ultra-Stealth Decoy Camouflage
+### 🎭 راه‌اندازی بدون دردسر پنل 3x-ui روی Railway + پوسته استتار فوق‌هوشمند (Decoy)
 
 <p align="center">
   <img src="https://img.shields.io/badge/Railway-Ready-0B0D0E?style=for-the-badge&logo=railway&logoColor=white" alt="Railway Ready" />
@@ -11,40 +11,44 @@
 </p>
 
 <p align="center">
-  <b>Deploy MHSanaei's 3x-ui panel on Railway in minutes with zero manual server hassle!</b><br>
-  🛡️ <i>Includes an AI-Cloud decoy frontend and dynamic reverse proxy multiplexing to mask proxy traffic against active probes and censorship.</i>
+  <b>پنل سنایی (3x-ui) رو فقط با چند کلیک و بدون دردسر کانفیگ دستی سرور روی Railway بالا بیارید!</b><br>
+  🛡️ <i>به همراه سایت صوری هوشمند و مخفی‌سازی کامل ترافیک برای جلوگیری از فیلترینگ و اسکن‌های ربات‌ها</i>
 </p>
 
-[🇮🇷 نسخه فارسی (Persian)](README.fa.md) • [🚀 Quick Deployment Guide](DEPLOYMENT.md) • [⚡ Client Setup Guide](CONFIG_GUIDE.md)
+[🇬🇧 English Documentation](README.en.md) • [🚀 راهنمای راه‌اندازی سریع](DEPLOYMENT.md) • [⚡ ساخت کانفیگ و اتصال](CONFIG_GUIDE.md)
+
+<br><br>
+
+<img src="Screenshot.webp" alt="Aether Cloud Screenshot" width="85%" style="border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);" />
 
 ---
 </div>
 
-## 💡 What makes this special?
+## 💡 این پروژه دقیقاً چه‌کار می‌کنه؟
 
-Running Xray and 3x-ui on PaaS platforms (like Railway) is notoriously tricky due to single dynamic port (`$PORT`) constraints and HTTP/WebSocket-only ingress.
+راه‌اندازی Xray و پنل‌های مدیریت مثل 3x-ui روی سرورهای PaaS/ابری (مثل Railway) همیشه دردسرساز بوده؛ چون این سرویس‌ها **فقط یک پورت داینامیک (`$PORT`)** در اختیارتون می‌ذارن و پورت‌های دلخواه باز نمی‌شن! 
 
-**This project solves it elegantly:**
-1. **Full 3x-ui Panel**: Pre-configured and running smoothly in a Railway container.
-2. **Stealth Decoy Camouflage**: Anyone hitting your public domain directly sees a high-tech cloud startup landing page. Zero proxy fingerprints exposed.
-3. **Single-Port Multiplexing**: Nginx intelligently routes normal web traffic, the secret admin panel, and high-speed VLESS WebSocket tunnels through Railway's single HTTPS port.
+**این پروژه با یک تیر سه نشون می‌زنه:**
+1. **پنل مدیریت 3x-ui سنایی** رو به‌صورت کانتینری و یکپارچه روی Railway ران می‌کنه.
+2. **پوسته استتار (Decoy Camouflage)**: هر کی دامنه شما رو مستقیم باز کنه یا اسکنرهای شبکه بهش سر بزنن، یک سایت شرکتی و مدرن ابری می‌بینن! هیچ اثری از پنل یا پروکسی نیست.
+3. **تسهیم هوشمند ترافیک (Traffic Multiplexing)**: از همون تک‌پورت HTTPS هم برای سایت استتار، هم پنل ادمین (در یک مسیر مخفی) و هم تانل کانفیگ‌های VLESS WebSocket استفاده می‌کنه!
 
 ---
 
-## 🧭 Step-by-Step Guides
+## 🧭 مستندات و راهنماهای گام‌به‌گام
 
 <table>
   <tr>
     <td width="50%" align="center">
       <a href="DEPLOYMENT.md">
-        <h3>🚀 Railway Deployment Guide</h3>
-        <p>Complete walkthrough for deploying the container, full architecture diagram, configuring env vars, and mounting persistent storage.</p>
+        <h3>🚀 راهنمای استقرار روی Railway</h3>
+        <p>آموزش تصویری ۰ تا ۱۰۰ ساخت پروژه، دیاگرام کامل معماری، تنظیم متغیرها و اتصال Volume</p>
       </a>
     </td>
     <td width="50%" align="center">
       <a href="CONFIG_GUIDE.md">
-        <h3>⚡ Client Configuration Guide</h3>
-        <p>Creating VLESS inbounds in 3x-ui and configuring v2rayN, V2Box, Sing-box, etc.</p>
+        <h3>⚡ راهنمای ساخت کانفیگ و اتصال</h3>
+        <p>تنظیم Inbound در پنل سنایی، گرفتن لینک اتصال VLESS و اتصال v2rayN ،V2Box ،Sing-box و ...</p>
       </a>
     </td>
   </tr>
@@ -52,26 +56,26 @@ Running Xray and 3x-ui on PaaS platforms (like Railway) is notoriously tricky du
 
 ---
 
-## ✨ Key Features
+## ✨ ویژگی‌های برجسته
 
-- 🎯 **No VPS Required**: Runs seamlessly on Railway's managed cloud infrastructure.
-- 🛡️ **100% Camouflage**: Decoy landing page safeguards your server domain from automated blocking.
-- ⚡ **Full 3x-ui Management**: Bandwidth metrics, multi-user accounts, subscription links, and QR codes.
-- 🔄 **Persistent Storage**: Persistent Volume support guarantees accounts survive reboots.
-- 🚀 **Zero-Fuss Setup**: Fully automated container startup with dynamic port mapping.
+- 🎯 **بدون نیاز به سرور مجازی (VPS)**: اجرا روی هاست ابری رایگان/نیمه‌رایگان Railway.
+- 🛡️ **استتار ۱۰۰٪ ضد فیلترینگ**: ظاهر کاملاً طبیعی یک استارتاپ ابری های‌تک؛ جلوگیری از شناسایی و مسدود شدن دامنه.
+- ⚡ **هسته قدرتمند Xray (3x-ui)**: کنترل نامحدود کاربران، مشاهده مصرف حجم، تولید QR Code و لینک سابسکریپشن.
+- 🔄 **پایداری داده‌ها (Persistent Volume)**: اکانت‌ها و تنظیمات بعد از هر ری‌استارت سرور کاملاً حفظ می‌شوند.
+- 🚀 **نصب فوق‌العاده سریع**: بدون درگیری با ترمینال و لینوکس، فقط با تنظیم چند متغیر ساده!
 
 ---
 
-## 🛠 FAQs & Tips
+## 🛠 رفع ابهام و سوالات متداول
 
 > [!TIP]
-> **Seeing the decoy startup page instead of the panel?**  
-> That's the camouflage working! To open your admin dashboard, append your secret path with a trailing slash:  
+> **چرا وقتی دامنه‌ام رو باز می‌کنم یه سایت خارجی میاد و پنل نیست؟**  
+> این دقیقاً همون قابلیت استتار (Decoy) ماست! برای ورود به پنل، مسیر مخفی‌تون رو ته آدرس اضافه کنید (با اسلش در آخر):  
 > `https://your-domain.up.railway.app/admin-hub/`
 
 > [!IMPORTANT]
-> **Client Connection Issues (V2Box / v2rayN):**
-> 1. Inbound port in 3x-ui **must** be set to `10001`.
-> 2. WebSocket `Path` in your client must match `WS_SECRET_PATH` exactly.
-> 3. Connect via port `443` with `TLS` enabled and `SNI` set to your Railway domain.
+> **نکات کلیدی برای اتصال کانفیگ در کلاینت (V2Box / v2rayN):**
+> 1. پورت ورودی در پنل 3x-ui حتماً باید روی **`10001`** تنظیم شده باشد.
+> 2. مسیر وب‌سوکت (Path) در کانفیگ دقیقاً باید با `WS_SECRET_PATH` شما یکسان باشد.
+> 3. پورت اتصال کلاینت باید **`443`** همراه با فعال بودن **TLS** و **SNI** دامنه شما باشد.
 
