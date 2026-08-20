@@ -16,16 +16,17 @@ export XUI_IN_DOCKER="true"
 export XUI_MAIN_FOLDER="/app"
 export XUI_ENABLE_FAIL2BAN="false"
 
+# Prepare system and runtime directories for Nginx and 3x-ui
+mkdir -p /etc/x-ui /app/bin /var/log/nginx /var/lib/nginx/tmp /run/nginx /tmp/nginx
+mkdir -p /tmp/nginx/client_body /tmp/nginx/proxy /tmp/nginx/fastcgi /tmp/nginx/uwsgi /tmp/nginx/scgi
+
 # Render Nginx configuration
 envsubst '${PORT} ${PANEL_SECRET_PATH} ${WS_SECRET_PATH}' < /app/nginx.conf.template > /etc/nginx/nginx.conf
 
-# Prepare system and runtime directories
-mkdir -p /etc/x-ui
-mkdir -p /app/bin
-mkdir -p /var/log/nginx
-mkdir -p /tmp/nginx
+# Validate and start Nginx reverse proxy
+echo "Validating Nginx configuration for port ${PORT}..."
+nginx -t
 
-# Launch reverse proxy in background
 echo "Starting Camouflage Nginx gateway on port ${PORT}..."
 nginx
 
