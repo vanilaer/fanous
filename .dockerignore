@@ -1,0 +1,11 @@
+.git
+.github
+.vscode
+node_modules
+dist
+build
+*.md
+*.log
+windows_files
+media
+docs

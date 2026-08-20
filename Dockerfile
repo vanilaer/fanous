@@ -1,0 +1,63 @@
+# ========================================================
+# Stage 1: Build React UI Frontend
+# ========================================================
+FROM --platform=$BUILDPLATFORM node:22-alpine AS frontend
+WORKDIR /src/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+COPY internal/web/translation /src/internal/web/translation
+RUN npm run build
+
+# ========================================================
+# Stage 2: Build Go Core & Download Xray Assets
+# ========================================================
+FROM golang:1.26-alpine AS builder
+WORKDIR /app
+ARG TARGETARCH
+
+RUN apk add --no-cache \
+    build-base \
+    gcc \
+    curl \
+    unzip
+
+COPY . .
+COPY --from=frontend /src/internal/web/dist ./internal/web/dist
+
+ENV CGO_ENABLED=1
+ENV CGO_CFLAGS="-D_LARGEFILE64_SOURCE"
+RUN go build -ldflags "-w -s" -o build/x-ui main.go
+RUN chmod +x ./DockerInit.sh && ./DockerInit.sh "$TARGETARCH"
+
+# ========================================================
+# Stage 3: Final Lightweight Camouflage Runtime Image
+# ========================================================
+FROM alpine:3.21
+ENV TZ=Asia/Tehran
+WORKDIR /app
+
+RUN apk add --no-cache \
+    ca-certificates \
+    tzdata \
+    bash \
+    curl \
+    nginx \
+    gettext \
+    openssl
+
+# Copy binaries, translations, Nginx template, scripts, and decoy assets
+COPY --from=builder /app/build/ /app/
+COPY --from=builder /app/internal/web/translation /app/internal/web/translation
+COPY nginx.conf.template /app/nginx.conf.template
+COPY entrypoint.sh /app/entrypoint.sh
+COPY decoy/ /app/decoy/
+
+RUN chmod +x /app/entrypoint.sh /app/x-ui
+
+ENV XUI_IN_DOCKER="true"
+ENV XUI_MAIN_FOLDER="/app"
+ENV XUI_ENABLE_FAIL2BAN="false"
+
+VOLUME [ "/etc/x-ui" ]
+ENTRYPOINT [ "/app/entrypoint.sh" ]

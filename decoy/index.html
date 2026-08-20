@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Cloud | Next-Gen Cloud Platform & Edge Infrastructure</title>
+    <meta name="description" content="High-performance edge compute, intelligent load balancing, microservices gateway, and real-time observability telemetry platform.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                </div>
+                <span class="brand-name">Aether<span>Cloud</span></span>
+            </a>
+            <nav class="nav">
+                <a href="#services">Architecture</a>
+                <a href="#telemetry">Live Telemetry</a>
+                <a href="#terminal">Console</a>
+                <a href="#network">Global Edge</a>
+                <a href="#api">API</a>
+            </nav>
+            <div class="header-actions">
+                <div class="system-status-badge">
+                    <span class="status-dot"></span>
+                    <span class="status-text">All Systems Operational</span>
+                </div>
+                <a href="#terminal" class="btn btn-primary btn-sm">Launch Shell</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-container">
+                <div class="hero-tag">
+                    <span class="tag-pulse"></span>
+                    <span>Aether Edge Engine v3.8.4 • Active</span>
+                </div>
+                <h1 class="hero-title">
+                    High-Performance <br/>
+                    <span class="gradient-text">Cloud Infrastructure</span> & Edge Mesh
+                </h1>
+                <p class="hero-desc">
+                    Enterprise-grade microservices orchestrator with sub-millisecond reverse proxying, intelligent load distribution, and end-to-end cryptographic telemetry.
+                </p>
+                <div class="hero-cta">
+                    <a href="#telemetry" class="btn btn-primary">
+                        <span>Explore Realtime Metrics</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    </a>
+                    <a href="#terminal" class="btn btn-glass">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                        <span>Interactive Sandbox</span>
+                    </a>
+                </div>
+
+                <div class="hero-stats grid-4">
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-latency">1.8 ms</div>
+                        <div class="stat-label">Average Edge Latency</div>
+                        <div class="stat-indicator green">99.998% Uptime</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-reqs">4.2M</div>
+                        <div class="stat-label">Daily Processed Packets</div>
+                        <div class="stat-indicator purple">Dynamic Routing</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">TLS Encrypted Transit</div>
+                        <div class="stat-indicator blue">Zero Knowledge</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="stat-nodes">18 Nodes</div>
+                        <div class="stat-label">Multi-Region Clusters</div>
+                        <div class="stat-indicator cyan">Auto-Scaling</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Telemetry Section -->
+        <section id="telemetry" class="section telemetry-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge">Live Observability</div>
+                    <h2>Cluster Telemetry & Node Health</h2>
+                    <p>Real-time distributed worker health metrics and memory utilization.</p>
+                </div>
+
+                <div class="telemetry-grid">
+                    <div class="card metric-card">
+                        <div class="card-header">
+                            <div class="card-title-wrap">
+                                <h3>Compute Nodes Load</h3>
+                                <span class="card-subtitle">8 vCPU Dynamic Cluster</span>
+                            </div>
+                            <span class="badge badge-success">Nominal</span>
+                        </div>
+                        <div class="chart-container">
+                            <div class="bars" id="cpu-bars">
+                                <!-- Generated by JS -->
+                            </div>
+                        </div>
+                        <div class="card-footer-metrics">
+                            <div><span class="dim">Current:</span> <strong id="cpu-current">18.4%</strong></div>
+                            <div><span class="dim">Peak:</span> <strong>34.2%</strong></div>
+                            <div><span class="dim">GOMAXPROCS:</span> <strong>8</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="card metric-card">
+                        <div class="card-header">
+                            <div class="card-title-wrap">
+                                <h3>Memory Allocation (TCMalloc)</h3>
+                                <span class="card-subtitle">Resident & Heap Profiles</span>
+                            </div>
+                            <span class="badge badge-primary">Optimized</span>
+                        </div>
+                        <div class="memory-visualizer">
+                            <div class="progress-bar-wrap">
+                                <div class="progress-bar-fill" style="width: 28%;"></div>
+                            </div>
+                            <div class="mem-labels">
+                                <span>Heap In-Use: <strong>142 MB</strong></span>
+                                <span>Resident: <strong>268 MB</strong></span>
+                                <span>Limit: <strong>1024 MB</strong></span>
+                            </div>
+                        </div>
+                        <div class="pipeline-tags">
+                            <span class="ptag">GC FreeOSMemory Enabled</span>
+                            <span class="ptag">Zero GC Pauses</span>
+                            <span class="ptag">Async Buffer Pool</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Sandbox Terminal -->
+        <section id="terminal" class="section terminal-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge">Developer Sandbox</div>
+                    <h2>Edge Controller Console</h2>
+                    <p>Direct interaction with the orchestrator runtime emulator.</p>
+                </div>
+
+                <div class="terminal-window">
+                    <div class="terminal-topbar">
+                        <div class="terminal-dots">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="terminal-title">aether-cli — user@cloud-node-01:~</div>
+                        <div class="terminal-actions">
+                            <span class="term-badge">BASH 5.2</span>
+                        </div>
+                    </div>
+                    <div class="terminal-body" id="term-body">
+                        <div class="term-line output">Aether Cloud Infrastructure Suite [Version 3.8.4-RELEASE]</div>
+                        <div class="term-line output">Type <span class="highlight">'help'</span> to view available diagnostics commands or <span class="highlight">'status'</span> for service health.</div>
+                        <div class="term-line output" style="margin-bottom: 12px;">----------------------------------------------------------------------</div>
+                        <div id="term-history"></div>
+                        <div class="term-input-line">
+                            <span class="term-prompt">aether@gateway:~$</span>
+                            <input type="text" id="term-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="type 'status', 'ping', 'nodes'...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Network Edge Nodes -->
+        <section id="network" class="section network-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge">Global Mesh</div>
+                    <h2>Distributed Edge Gateways</h2>
+                    <p>Low-latency ingress points running Anycast and TLS 1.3 protocol routing.</p>
+                </div>
+
+                <div class="grid-3 edge-grid">
+                    <div class="card edge-card">
+                        <div class="edge-top">
+                            <div class="flag">🇺🇸</div>
+                            <div>
+                                <h4>US-East (Ashburn, VA)</h4>
+                                <span class="edge-code">edge-iad-01</span>
+                            </div>
+                            <span class="live-ping green">12 ms</span>
+                        </div>
+                        <div class="edge-stats">
+                            <div class="e-stat"><span>Throughput:</span> <strong>980 Mbps</strong></div>
+                            <div class="e-stat"><span>Protocol:</span> <strong>HTTP/2, WS, gRPC</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="card edge-card">
+                        <div class="edge-top">
+                            <div class="flag">🇩🇪</div>
+                            <div>
+                                <h4>EU-Central (Frankfurt)</h4>
+                                <span class="edge-code">edge-fra-02</span>
+                            </div>
+                            <span class="live-ping green">18 ms</span>
+                        </div>
+                        <div class="edge-stats">
+                            <div class="e-stat"><span>Throughput:</span> <strong>1.4 Gbps</strong></div>
+                            <div class="e-stat"><span>Protocol:</span> <strong>HTTP/2, WS, gRPC</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="card edge-card">
+                        <div class="edge-top">
+                            <div class="flag">🇯🇵</div>
+                            <div>
+                                <h4>AP-East (Tokyo)</h4>
+                                <span class="edge-code">edge-nrt-01</span>
+                            </div>
+                            <span class="live-ping green">42 ms</span>
+                        </div>
+                        <div class="edge-stats">
+                            <div class="e-stat"><span>Throughput:</span> <strong>750 Mbps</strong></div>
+                            <div class="e-stat"><span>Protocol:</span> <strong>HTTP/2, WS, gRPC</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Code & API Section -->
+        <section id="api" class="section api-section">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-badge">Programmatic Access</div>
+                    <h2>Declarative Gateway API</h2>
+                    <p>Integrate edge services and streaming telemetry into your backend stack.</p>
+                </div>
+
+                <div class="code-preview-wrap">
+                    <div class="code-header">
+                        <div class="code-tabs">
+                            <button class="code-tab active" onclick="switchCodeTab('go')">Go Client</button>
+                            <button class="code-tab" onclick="switchCodeTab('python')">Python Async</button>
+                            <button class="code-tab" onclick="switchCodeTab('curl')">cURL</button>
+                        </div>
+                        <span class="code-file">gateway_example.go</span>
+                    </div>
+                    <pre class="code-block" id="code-content"><code class="language-go">package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "github.com/aethercloud/mesh-sdk-go"
+)
+
+func main() {
+    client, err := aether.NewClient(&aether.Config{
+        Endpoint: "https://gateway.aethercloud.net",
+        Region:   aether.RegionAuto,
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    status, err := client.Health().Check(context.Background())
+    fmt.Printf("Cluster state: %s (latency: %v)\n", status.Health, status.Latency)
+}</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-col brand-col">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                            <polyline points="2 12 12 17 22 12"></polyline>
+                        </svg>
+                    </div>
+                    <span class="brand-name">Aether<span>Cloud</span></span>
+                </div>
+                <p class="footer-desc">Distributed resilient cloud infrastructure platform powering next-generation high-throughput applications.</p>
+                <div class="copyright">© 2026 Aether Technologies Inc. All rights reserved.</div>
+            </div>
+
+            <div class="footer-col">
+                <h5>Platform</h5>
+                <a href="#services">Architecture</a>
+                <a href="#telemetry">Metrics & Logs</a>
+                <a href="#network">Global Edge</a>
+                <a href="#terminal">Web Console</a>
+            </div>
+
+            <div class="footer-col">
+                <h5>Resources</h5>
+                <a href="#api">API Reference</a>
+                <a href="#">SDK Libraries</a>
+                <a href="#">Status Page</a>
+                <a href="#">Security Overview</a>
+            </div>
+
+            <div class="footer-col">
+                <h5>Security & Compliance</h5>
+                <div class="compliance-badges">
+                    <span class="cbadge">TLS 1.3 Certified</span>
+                    <span class="cbadge">Zero Data Retention</span>
+                    <span class="cbadge">Automated Failover</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Real-time Bar Generator
+        const barsContainer = document.getElementById('cpu-bars');
+        for (let i = 0; i < 28; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'bar';
+            const height = Math.floor(Math.random() * 40) + 15;
+            bar.style.height = height + '%';
+            barsContainer.appendChild(bar);
+        }
+
+        setInterval(() => {
+            const bars = barsContainer.querySelectorAll('.bar');
+            bars.forEach(b => {
+                const height = Math.floor(Math.random() * 45) + 10;
+                b.style.height = height + '%';
+            });
+            const cur = (Math.random() * 10 + 15).toFixed(1);
+            document.getElementById('cpu-current').textContent = cur + '%';
+        }, 2200);
+
+        // Terminal Interactive Emulator
+        const termInput = document.getElementById('term-input');
+        const termHistory = document.getElementById('term-history');
+        const termBody = document.getElementById('term-body');
+
+        const commands = {
+            help: () => `Available commands:
+  - <strong>status</strong>: View health of cluster submodules
+  - <strong>nodes</strong>: List connected edge gateways
+  - <strong>ping</strong>: Test edge gateway latency
+  - <strong>version</strong>: Display platform build tags
+  - <strong>clear</strong>: Clear terminal screen`,
+            status: () => `[OK] Reverse Proxy (Nginx Ingress Engine): RUNNING (Port Dynamic)
+[OK] Core Gateway Worker: RUNNING (PID 14)
+[OK] Cryptographic Subsystem: ACTIVE (TLS 1.3 / ChaCha20-Poly1305)
+[OK] Persistent Storage / Database: MOUNTED (/etc/x-ui/x-ui.db)
+[OK] Overall Health: 100% HEALTHY`,
+            nodes: () => `ACTIVE CLUSTERS:
+  * US-East-1   (Ashburn)    - 10.244.0.12   [HEALTHY - 12ms]
+  * EU-West-1   (Frankfurt)  - 10.244.1.45   [HEALTHY - 18ms]
+  * AP-East-1   (Tokyo)      - 10.244.2.89   [HEALTHY - 42ms]`,
+            ping: () => `PING gateway.aethercloud.internal (127.0.0.1): 56 data bytes
+64 bytes from 127.0.0.1: seq=0 ttl=64 time=0.182 ms
+64 bytes from 127.0.0.1: seq=1 ttl=64 time=0.174 ms
+--- gateway ping statistics ---
+2 packets transmitted, 2 packets received, 0.0% packet loss
+round-trip min/avg/max = 0.174/0.178/0.182 ms`,
+            version: () => `Aether Core Runtime v3.8.4 (build 2026.08.20-rel)
+Go Version: go1.26.6 linux/amd64
+Vite Web Engine: v6.3.0`,
+            clear: () => {
+                termHistory.innerHTML = '';
+                return null;
+            }
+        };
+
+        termInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const rawCmd = termInput.value.trim();
+                const cmd = rawCmd.toLowerCase();
+                termInput.value = '';
+
+                if (!rawCmd) return;
+
+                const userLine = document.createElement('div');
+                userLine.className = 'term-line user-cmd';
+                userLine.innerHTML = `<span class="term-prompt">aether@gateway:~$</span> ${escapeHtml(rawCmd)}`;
+                termHistory.appendChild(userLine);
+
+                let outputText = '';
+                if (commands[cmd]) {
+                    outputText = commands[cmd]();
+                } else {
+                    outputText = `command not found: ${escapeHtml(rawCmd)}. Type <span class="highlight">'help'</span> for list of commands.`;
+                }
+
+                if (outputText !== null) {
+                    const outLine = document.createElement('div');
+                    outLine.className = 'term-line output';
+                    outLine.innerHTML = outputText;
+                    termHistory.appendChild(outLine);
+                }
+
+                termBody.scrollTop = termBody.scrollHeight;
+            }
+        });
+
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        // Code Tab Switcher
+        const codeSnippets = {
+            go: `package main
+
+import (
+    "context"
+    "fmt"
+    "log"
+    "github.com/aethercloud/mesh-sdk-go"
+)
+
+func main() {
+    client, err := aether.NewClient(&aether.Config{
+        Endpoint: "https://gateway.aethercloud.net",
+        Region:   aether.RegionAuto,
+    })
+    if err != nil {
+        log.Fatal(err)
+    }
+
+    status, err := client.Health().Check(context.Background())
+    fmt.Printf("Cluster state: %s (latency: %v)\n", status.Health, status.Latency)
+}`,
+            python: `import asyncio
+from aether_sdk import AetherClient
+
+async def main():
+    async with AetherClient(region="auto") as client:
+        health = await client.cluster_health()
+        print(f"Edge status: {health.status}, Latency: {health.rtt_ms}ms")
+
+if __name__ == "__main__":
+    asyncio.run(main())`,
+            curl: `# Direct authenticated telemetry probe
+curl -sS https://gateway.aethercloud.net/health \
+  -H "X-Aether-Node: edge-iad-01" \
+  -H "Accept: application/json"`
+        };
+
+        function switchCodeTab(lang) {
+            document.querySelectorAll('.code-tab').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('code-content').innerHTML = `<code>${escapeHtml(codeSnippets[lang])}</code>`;
+            const fileLabels = { go: 'gateway_example.go', python: 'telemetry_stream.py', curl: 'health_check.sh' };
+            document.querySelector('.code-file').textContent = fileLabels[lang];
+        }
+    </script>
+</body>
+</html>
