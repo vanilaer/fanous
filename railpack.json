@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "packages": {
+    "node": "24",
+    "go": "1.26"
+  },
+  "buildAptPackages": ["curl", "unzip", "gcc"],
+  "steps": {
+    "install": {
+      "commands": ["...", "cd frontend && npm ci"]
+    },
+    "build": {
+      "commands": [
+        "cd frontend && npm run build",
+        "sh DockerInit.sh amd64",
+        "...",
+        "cp out x-ui"
+      ]
+    }
+  },
+  "deploy": {
+    "aptPackages": ["nginx", "gettext-base"],
+    "startCommand": "sh entrypoint.sh"
+  }
+}
