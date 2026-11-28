@@ -7,10 +7,11 @@
   "buildAptPackages": ["curl", "unzip", "gcc"],
   "steps": {
     "install": {
-      "commands": ["...", "cd frontend && npm ci"]
+      "commands": ["..."]
     },
     "build": {
       "commands": [
+        "cd frontend && npm ci",
         "cd frontend && npm run build",
         "sh DockerInit.sh amd64",
         "...",
