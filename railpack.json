@@ -4,7 +4,7 @@
     "node": "24",
     "go": "1.26"
   },
-  "buildAptPackages": ["curl", "unzip", "gcc"],
+  "buildAptPackages": ["...", "curl", "unzip", "gcc"],
   "steps": {
     "install": {
       "commands": ["..."]
@@ -14,13 +14,13 @@
         "cd frontend && npm ci",
         "cd frontend && npm run build",
         "sh DockerInit.sh amd64",
-        "CGO_ENABLED=1 go build -ldflags=\"-w -s\" -o out .",
+        "CGO_ENABLED=1 go build -o out .",
         "cp out x-ui"
       ]
     }
   },
   "deploy": {
-    "aptPackages": ["nginx", "gettext-base"],
+    "aptPackages": ["...", "nginx", "gettext-base"],
     "startCommand": "sh entrypoint.sh"
   }
 }
